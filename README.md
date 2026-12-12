@@ -48,8 +48,35 @@ To interface a **16×2 LCD display with Arduino using an I2C module** and displa
 7. The readings are periodically updated.
 
 ## Arduino Program
+```
 
+#include "Arduino_LED_Matrix.h"
+#include "ArduinoGraphics.h"
+
+ArduinoLEDMatrix matrix;
+
+void setup() {
+  matrix.begin();
+
+  matrix.beginDraw();
+  matrix.stroke(0xFFFFFFFF);
+  matrix.textFont(Font_5x7);
+  matrix.textScrollSpeed(70);
+
+  matrix.beginText(0, 1, 0xFFFFFF);
+  matrix.println("SAVEETHA ENGINEERING COLLEGE");
+  matrix.endText(SCROLL_LEFT);
+
+  matrix.endDraw();
+}
+
+void loop() {
+}
+```
 ## Observation
+
+<img width="680" height="880" alt="Analysis output 1" src="https://github.com/user-attachments/assets/b9b7222b-c957-4f67-84ec-82c8ccfa770b" />
+
 
 ## Result
 
